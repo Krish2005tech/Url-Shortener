@@ -1,0 +1,13 @@
+# /etc/systemd/system/shortener-backup.timer: daily database backup, 14 days kept.
+# The server clock is India time, so this runs at about 03:30 IST.
+[Unit]
+Description=Daily backup of the URL shortener database
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=10min
+# If the server was off at 03:30, run once soon after it starts.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

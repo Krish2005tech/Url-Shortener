@@ -1,0 +1,12 @@
+# build output
+/bin/
+/web/dist/
+/web/node_modules/
+/web/*.tsbuildinfo
+
+# local databases and backups: never commit data
+*.db
+*.db-wal
+*.db-shm
+*.db.tmp
+/backups/
