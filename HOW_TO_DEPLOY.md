@@ -290,13 +290,27 @@ stores its own cost, so changing it later is safe.
 
 ## Updates (after the first install)
 
-From the PC:
+Commit and push to GitHub first. Then, from the PC:
 
 ```powershell
 cd D:\Personal\url_shortener
-.\deploy\deploy.ps1          # build pages, test, build, upload, back up the DB, swap, restart, check
-.\deploy\deploy.ps1 -Check   # only show which version runs
+.\deploy\deploy.ps1          # deploy the newest commit on GitHub main
+.\deploy\deploy.ps1 -Check   # only show what runs and what is newest
+.\deploy\deploy.ps1 -Force   # deploy even if the VM already runs the newest commit
 ```
+
+Like `server2\update.ps1`, it builds from its own clean clone of
+`https://github.com/Krish2005tech/Url-Shortener.git` (branch `main`) in `deploy\.build\`, which
+git ignores. Unpushed commits and uncommitted changes in your working folder are never deployed.
+The script warns when there are any. The version is `<date>-<commit>`, so `-Check` can compare
+what runs with the newest commit, and it does nothing when they match.
+
+Steps on the PC:
+- clone or `git pull --ff-only`
+- `npm ci` and `npm run build`
+- `go vet` and `go test`; if they fail, nothing is uploaded
+- build the Linux binary
+- upload it with `scp`
 
 What it does on oracle1:
 - checks the SHA-256 of the upload

@@ -31,7 +31,7 @@ internal/
 web/                       React + strict TypeScript + Vite; web/dist is embedded with go:embed
 tools/loadgen/             load generator for the memory measurement
 deploy/
-  deploy.ps1               test, build, upload, restart, health check, roll back
+  deploy.ps1               build from GitHub main, test, upload, restart, health check, roll back
   nginx/go.krish.codes     nginx site (port 80; certbot adds HTTPS)
   systemd/                 shortener.service, shortener-backup.service/.timer
 ```
@@ -66,7 +66,8 @@ go build -trimpath -ldflags '-s -w' -o bin/shortener .
 Remove-Item Env:GOOS, Env:GOARCH, Env:CGO_ENABLED
 ```
 
-`deploy\deploy.ps1` does all of this for you.
+`deploy\deploy.ps1` does all of this for you, from a clean clone of GitHub `main`, so only pushed
+commits are deployed.
 
 ## Run it locally
 

@@ -1,4 +1,5 @@
 # build output
+/deploy/.build/
 /bin/
 /web/dist/
 /web/node_modules/
